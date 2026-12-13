@@ -1,12 +1,16 @@
-AI FRONTLINE v0.4.0 | Squad & Class Update
-ต่อยอดจาก v0.3.1 โดยเก็บระบบประเทศและกราฟิกพิกเซลเดิม
-แผนที่ 1080 x 780 (กว้างและยาว +20%, พื้นที่ +44%) หน่วยจำลอง ไม่ใช่เมตรจริง
-สายอาชีพ 16 ประเภท เลือกผลิตได้ในเมนู; ราคาพื้นฐานทุกสาย 40 เสบียง
-แตะรายชื่อหน่วยหรือหน่วยบนแผนที่เพื่อเลือก; เปิดเลือกหลายคนเพื่อสลับสมาชิก
-จัดหมู่ / เลือกทั้งหมู่ / แยกหมู่ / ประจำจุด / AI อัตโนมัติ; แตะพื้นเพื่อกำหนดจุดหมาย
-หมู่เริ่มต้น 5 นายต่อกองทัพ หัวหน้าทดแทนอัตโนมัติ; หน่วยสนับสนุนมีการช่วยเหลือจำลอง
-ข้อจำกัด: บางสายอาชีพยังแชร์พฤติกรรมพื้นฐานและใช้สัญลักษณ์แยกประเภท; ระบบโดรน อากาศยาน การขนย้ายผู้บาดเจ็บ โรงงานเฉพาะทาง และการค้นหาเส้นทางยังไม่ครบ; ไม่มีการบันทึกเกมถาวร; เป็น 2.5D ไม่ใช่ APK
-ทดสอบ Node syntax และ Chromium ด้วย HTML ในหน่วยความจำ: เลือกประเทศซ้ำ, พันธมิตร, 16 สาย, ผลิต, จัดหมู่, เลือกหลายหน่วย, สั่งการ, เปลี่ยนหัวหน้า, สนับสนุน, ค่าย, ซูม; ไม่พบ JS error ในช่วงทดสอบ ไม่ใช่การรับรองว่าไม่มีบั๊ก
-ทดสอบ Android จริงไว้ท้ายโครงการตามมติผู้ใช้
-อัปโหลด index.html และ README.txt ทับไฟล์เดิมบน GitHub ไม่ต้องอัปโหลด ZIP
-Commit: feat: add squads soldier classes and larger pixel map v0.4.0
+AI FRONTLINE v0.6.0 | BUILDING & PIXEL CLARITY UPDATE
+
+Upload index.html and README.txt over the existing GitHub Pages files.
+Commit: feat: add building interiors and sharper pixel rendering v0.6.0
+
+New:
+- Four neutral building types (home, warehouse, clinic, hall) plus camps.
+- Select a soldier from the roster, then a building on the map or cycle using the Buildings button. Press Enter building. Select occupants from the roster and press Exit building. Vehicles cannot enter. Capacity includes reservations; opposing teams cannot share an occupied building.
+- Unordered infantry with low energy may enter a nearby available building, rest and leave automatically. Clinic restores HP; other interiors restore energy and reduce fear.
+- Building details: HP, capacity, occupants, pending entries. Selected nearby engineer can repair a damaged building for 15 supply (+25 HP). Initial neutral building wear is a test fixture; destruction is not implemented.
+- Render layer density 0.60 -> 0.82; nearest-neighbor scaling retained. Veteran star font 9/10 -> 6/7 pixels minimum/scaling, same alpha and max three stars.
+- Existing 5 nations, 16 classes, squads, tanks, camp placement and map 1080x780 retained.
+
+Validation: Node syntax check; Chromium using set_content (local file URL blocked by browser policy). Tested initial setup, same nation opposing teams, all 16 class production, tank, uniform gallery, walk into building, rest, exit, capacity reservation, opposing base entry rejection, repairs, AI auto-rest and exit, squad creation, camp placement, three-star threshold, zoom, short simulation tick. No page errors in two test runs. Not a complete regression or performance benchmark.
+
+Limits: abstract interiors, no indoor map, no building capture/destruction, no combat damage to buildings, some class behaviors incomplete, potential path congestion and HUD overlap. Graphics are procedural 2.5D, not equivalent to the target concept art. Android real-device testing deferred until final stages.
