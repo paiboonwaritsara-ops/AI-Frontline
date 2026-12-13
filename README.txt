@@ -1,13 +1,11 @@
-AI FRONTLINE v0.19.1.7 | SQUAD LEADERSHIP (PHASE C)
-Base: v0.19.1.6.
-- Each squad has a leader (L) and, when at least two eligible members exist, a deputy (D). Living members without casualty status are eligible. Existing leader-role units are preferred, then XP descending, then unit ID ascending for new appointments.
-- Keep eligible incumbents. If the leader becomes unavailable, promote the eligible deputy first; appoint a new deputy from the remaining eligible members. Recovery does not automatically reclaim a position. Empty officer positions remain null when no eligible member is available.
-- Reconcile on existing squad lifecycle events (tick, regroup, disband, restore). L/D are squad assignments, not new soldier classes. Existing individual AI and follow behavior remain unchanged apart from the leader reference.
-- Display L/D in roster, map labels, unit details, integrity report and laboratory. No new large panels.
-- Save deputy reference using existing graph schema; reject duplicate/foreign/missing deputy references; hydrate valid legacy saves without a deputy.
-
-Verification: Node syntax check; Chromium: 15 targeted leadership and UI cases, 3 malformed deputy save rejection cases, v0.19.1.6 save migration, new save roundtrip, four paired mode/map simulations (20 game seconds each), four initial groups, roster RTS/FPV switching. Zero page errors in completed test run. Storage mocked. No actual iPad/Android, long-duration or full cross-product regression. No automatic new squad creation, mission generation or approval in this release.
-
-Install: extract ZIP; upload index.html and README.txt replacing root files; commit; verify Pages deployment and version v0.19.1.7.
-Commit: feat: add squad deputy and leadership succession v0.19.1.7
-Roadmap: next v0.19.1.8 automatic grouping after joint acceptance; mission proposals, approval, reports, special units SP-01..07, further integration, art and other planned phases retained.
+AI FRONTLINE v0.19.1.8 | AUTONOMOUS SQUAD FORMATION (PHASE C)
+Base: accepted v0.19.1.7.
+- Shared automatic membership scheduler every 5 game seconds for each group, including the player by default. Player toggle does not alter AI groups or dissolve existing squads.
+- Automatic groups contain 2–6 available same-owner units at creation. Local proximity limit: 160 game-world units from the grouping reference. A single eligible unit waits. Existing initial/automatic groups can accept available members up to 6; manual and legacy groups are never automatically refilled. Existing manual creation rules remain unchanged.
+- Automatic enrollment excludes unavailable units, units with explicit orders or current resting/recovery status, and service/vehicle roles reserved for existing individual jobs. Existing service members of starting squads stay in place. This is a game membership system, not a new mission or coordination engine.
+- Manual disband opts affected units out of further automatic grouping until explicitly returned to AI via the existing AI automatic command, or manually grouped. Officer succession is inherited from v0.19.1.7.
+- New source labels and toggle in HUD, integrity report, and laboratory; saved via existing graph schema. Older valid saves retain legacy membership without automated refill. Invalid new metadata rejected.
+Verification: Node syntax check; Chromium 15 targeted cases, 3 malformed metadata cases, v0.19.1.7 save load and new save roundtrip (mock storage), four paired mode/map simulations of 20 game seconds, four groups with new automatic squad, RTS/FPV switching. No page errors in completed run. Screenshot is a staged test scene, not an actual device run. No full long-duration, full mode/map cross-product, mobile hardware or mission execution test. Existing follow behavior unchanged. No mission proposal/approval or special units in this release.
+Install: extract ZIP; upload index.html and README.txt to repository root, replace old files; commit; verify Pages deployment and version v0.19.1.8.
+Commit: feat: add autonomous squad membership v0.19.1.8
+Next after joint acceptance: v0.19.1.9 mission proposals; approvals, reports, integration, special units SP-01..07 and remaining phases retained.
