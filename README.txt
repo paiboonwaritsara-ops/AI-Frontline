@@ -1,5 +1,5 @@
-AI FRONTLINE v0.15.1 | Supply worker hotfix
+AI FRONTLINE v0.15.2 | Expanded map update
 Replace index.html and README.txt in existing repository.
-Commit: fix: stabilize supply worker routing and delivery v0.15.1
-Stable collection/return jobs, exact segment collision checks for SUP navigation, bounded local resupply, retry blocked destinations, reduced crowd displacement while walking.
-Tested: JS syntax, Chromium isolated 60-second collection loop, bridge return, manual order interruption, 60-second integrated simulation. Device and full regression testing pending.
+Commit: feat: expand battlefield and construction space v0.15.2
+Map: 1620 x 1180 world units; three bridges; six supply sites; ten neutral buildings; relocated starting bases; HQ camera shortcut and overview button; static terrain cache; new road layout and vegetation.
+Tested: JS syntax, Chromium placement of all 16 facility types with test funds (not completion of all construction), HQ camera, isolated supply loop and bridge return, grid routes for three bridges, integrated 60-second simulation. No JS page errors in these tests. Android and full regression testing pending.
