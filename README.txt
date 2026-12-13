@@ -1,6 +1,6 @@
-AI FRONTLINE v0.10.0 | TRENCH & FORTIFICATION UPDATE
-Install: extract ZIP, upload index.html and README.txt to existing AI-Frontline repository root. Commit directly to main; GitHub Pages publishes the same URL.
-Commit: feat: add fortification structures and sharper pixel rendering v0.10.0
-New: four original pixel structures, 16 building catalog entries, shared construction queue/worker system, structure occupancy, game-only cover status, deterministic terrain flecks, render density .94 (was .82).
-Testing: Node syntax check; Chromium local HTML injection, start game, 16 catalog entries, simulated construction with engineer positioned at entry, trench entry/exit, game cover flag, wall occupancy denied, infantry production. No JS page errors in these tests.
-Limitations: shared rectangular obstacle footprints, generic indoor behavior, no terrain excavation or building destruction; no full regression of medical or vehicle workflows, no physical Android testing or performance measurement. Prices/timing are provisional game values.
+AI FRONTLINE v0.11.0 | LOGISTICS, RESOURCE & PIXEL UPDATE
+Install: extract ZIP; upload index.html and README.txt to existing AI-Frontline repository root. Commit to main; use the existing GitHub Pages URL after deployment.
+Commit: feat: add logistics inventories and smaller class labels v0.11.0
+New: abstract ammunition and fuel counters per faction/group, headquarters/depot/fuel stock generation and capacity, game-unit inventory and fuel use, automated supply vehicle cargo transfer, resource dialog, smaller class labels (10 to 8.5 CSS px, 9 selected), render density 1.00 (was .94), warehouse/fuel/vehicle artwork details. Building and vehicle/role catalogs retained.
+Tests: Node syntax; Chromium HTML loaded with set_content (direct file URL blocked in test environment); startup, storage capacity, group stock isolation, unit refill, vehicle queue/driver, cargo transfer, zero-fuel stop and movement-related fuel use, medical down state, catalog counts, resource dialog, no page errors in these cases. Test screenshots use prepared scenarios, not a normal live match.
+Limits: shared virtual stock per group (not inventory per warehouse); all amounts and rules are fictional game balance; construction/production use the existing player supply currency, not three-resource costs. Not all automatic delivery journeys or historical medical/building/squad workflows regression-tested. No Android hardware or FPS measurement. Not yet an APK.
