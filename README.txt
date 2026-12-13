@@ -1,13 +1,13 @@
-AI FRONTLINE v0.19.1.5a | ROSTER CAMERA HOTFIX
-Base: v0.19.1.5.
-- Keep roster buttons stable when unit status changes; show actual names, role and ID.
-- Add a persistent named unit selector in the battle header for single-unit switching in RTS and FPV.
-- Recenter RTS after layout updates; return to selected unit after FPV.
-- Add an explicit follow button to the soldier life/history panel.
-- Keep existing RTS multi-select behavior for roster buttons; header selector explicitly switches to one unit.
+AI FRONTLINE v0.19.1.7 | SQUAD LEADERSHIP (PHASE C)
+Base: v0.19.1.6.
+- Each squad has a leader (L) and, when at least two eligible members exist, a deputy (D). Living members without casualty status are eligible. Existing leader-role units are preferred, then XP descending, then unit ID ascending for new appointments.
+- Keep eligible incumbents. If the leader becomes unavailable, promote the eligible deputy first; appoint a new deputy from the remaining eligible members. Recovery does not automatically reclaim a position. Empty officer positions remain null when no eligible member is available.
+- Reconcile on existing squad lifecycle events (tick, regroup, disband, restore). L/D are squad assignments, not new soldier classes. Existing individual AI and follow behavior remain unchanged apart from the leader reference.
+- Display L/D in roster, map labels, unit details, integrity report and laboratory. No new large panels.
+- Save deputy reference using existing graph schema; reject duplicate/foreign/missing deputy references; hydrate valid legacy saves without a deputy.
 
-Verification: Node syntax check; Chromium at 1280x800, 1024x768, 390x844 and 844x390 (mouse and simulated touch). Stable roster node on squad status change, actual names, RTS centering, FPV switching, RTS return, multi-select, life panel follow and restart all passed. No page errors in these tests. Native select choice automated; actual iPad/Safari and Android behavior and saves not retested. Exact reported device symptom not reproduced.
+Verification: Node syntax check; Chromium: 15 targeted leadership and UI cases, 3 malformed deputy save rejection cases, v0.19.1.6 save migration, new save roundtrip, four paired mode/map simulations (20 game seconds each), four initial groups, roster RTS/FPV switching. Zero page errors in completed test run. Storage mocked. No actual iPad/Android, long-duration or full cross-product regression. No automatic new squad creation, mission generation or approval in this release.
 
-Install: extract ZIP, upload index.html and README.txt replacing root files; commit; check Pages deployment and version v0.19.1.5a.
-Commit: fix: stabilize named unit switching v0.19.1.5a
-Roadmap: Phase B hotfix pending user acceptance; Phase C remains planned.
+Install: extract ZIP; upload index.html and README.txt replacing root files; commit; verify Pages deployment and version v0.19.1.7.
+Commit: feat: add squad deputy and leadership succession v0.19.1.7
+Roadmap: next v0.19.1.8 automatic grouping after joint acceptance; mission proposals, approval, reports, special units SP-01..07, further integration, art and other planned phases retained.
