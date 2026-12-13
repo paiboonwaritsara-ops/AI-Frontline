@@ -1,4 +1,7 @@
-AI FRONTLINE v0.14.0 | AIRCRAFT, SUPPLY WORKERS & RIVER
-Upload index.html and README.txt to existing GitHub Pages repository.
-New: river with two bridges, ground navigation, four regenerating supply sites, SUP gathers and deposits credits, local ammo/fuel distribution and XP; three noncombat air units using helipad production and existing crew controls. Air units fly on move command and land at destination. No autonomous air combat, drone reconnaissance fog system, automatic SUP driver assignment, water simulation or native Android build. All values are fictional game balance.
-Commit: feat: add river bridges supply workers and aircraft v0.14.0
+AI FRONTLINE v0.15.0 | SOLDIER LIFE, VETERAN & SMOKE UPDATE
+Replace index.html and README.txt in the existing GitHub repository. No APK build needed for web demo.
+Commit: feat: add soldier life profiles day night and pixel smoke v0.15.0
+New: six personality labels, simulated rest cycle for selected idle infantry classes near their base, squad acquaintances, soldier history and profile, XP and rank tracking, 240-second day/night cycle, layered pixel particles with low/medium/high caps, terrain flecks.
+Controls: แฟ้มทหาร (soldier profile); ควัน (smoke quality); แสงตามเวลา (toggle visual lighting).
+Smoke is cosmetic. History is session-only; relationships and role XP tracking are preliminary; not all nine proposed visual scenarios independently tested. No real-world tactical/medical model.
+Tests: node --check; Chromium set_content; controlled rest/relationship/rank/history, smoke types and low cap, night overlay, reset and 60 seconds of simulation; no page errors observed. No Android device test, no complete regression suite.
