@@ -1,11 +1,12 @@
-AI FRONTLINE v0.19.1.2c | GAME SETUP HOTFIX
-ฐาน v0.19.1.2a (ไม่รวมงานทดลอง v0.19.1.3 หรือ v0.19.1.2b)
-- ตัด Canvas ภาพตัวอย่างสนามรบออกจากหน้า setup พร้อมตัวเรนเดอร์และ observer ที่เกี่ยวข้อง
-- จัดเมนูเป็นสองส่วน: เลือกฝ่ายและตั้งค่าสมรภูมิ หน้าจอเล็กเรียงแนวตั้ง
-- คงระบบเกมและปุ่มเดิม: ประเทศ พันธมิตร แผนที่ โหมด ระดับ AI อากาศ เริ่มเกม โหลดเกม เครื่องแบบ เอกลักษณ์ประเทศ
-- ไม่เปลี่ยนกลไกเกมหรือระบบเซฟ schema 1 (ปรับชื่อเวอร์ชันในเซฟเท่านั้น)
-วิธีติดตั้ง: แตก ZIP อัปโหลด index.html และ README.txt ทับไฟล์เดิมใน GitHub main แล้ว commit
-Commit: fix: remove preview canvas and reorganize game setup v0.19.1.2c
-ผลทดสอบ: node --check ผ่าน; Chromium touch emulation 5 ขนาดจอ ตรวจความสูง/ความกว้างคงที่ในช่วง 350ms; เปลี่ยน 4 แผนที่; เข้า/กลับจากเกม 4 โหมด; เข้าออก FPV; เปิดปิดเมนูเครื่องแบบ เอกลักษณ์ประเทศ โหลดเกม; page errors 0
-ข้อจำกัด: ยังไม่ทดสอบบน iPad/Android จริงหรือ GitHub Pages และยังไม่ทดสอบเซฟ/โหลดข้อมูลจริงซ้ำในแพตช์นี้
-ขั้นต่อไป: รอตรวจรับ hotfix ก่อนกลับสู่ Phase B v0.19.1.3
+AI FRONTLINE v0.19.1.4 | AI ROLE & BEHAVIOR AUDIT (Phase B)
+Base: v0.19.1.3a. No new combat mechanics or art changes.
+- Reject invalid assistance calls, including unavailable helpers and units with explicit orders.
+- Do not assign expired patients; release invalid or mismatched patient references; reset incomplete care progress on interruption.
+- Return interrupted carried patients to waiting state; preserve unrelated valid helper references.
+- Exclude buildings with zero health from recovery destinations.
+- Add read-only role/job diagnostic text in AI Laboratory.
+- Preserve roster camera focus and FPV switching, no preview canvas on setup.
+Install: extract ZIP, upload index.html and README.txt over the existing files on GitHub main, commit, verify deployment and version v0.19.1.4.
+Commit: fix: audit role state and helper assignments v0.19.1.4
+Tests: Node syntax; Chromium 12 focused assistance/medical state assertions, one invalid recovery-destination case, all 16 infantry roles in each of 4 maps for 5 simulated seconds (64 role/map combinations, smoke test only); save/load with simulated storage including v0.19.1.3a save; camera roster/FPV regression in three viewports (mouse and simulated touch); setup has no canvas. Zero page errors in these test runs. Not an exhaustive role or long-duration test; physical Android/iPad and deployed storage not verified. Further Phase B checks and joint acceptance required before Phase C.
+Roadmap unchanged: map sizes/random factions in Phase G, ten maps and visual/UI/sound/wildlife/dialogue plans retained; no new features implemented here.
