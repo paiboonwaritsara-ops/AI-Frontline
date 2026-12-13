@@ -1,5 +1,6 @@
-AI FRONTLINE v0.15.2 | Expanded map update
-Replace index.html and README.txt in existing repository.
-Commit: feat: expand battlefield and construction space v0.15.2
-Map: 1620 x 1180 world units; three bridges; six supply sites; ten neutral buildings; relocated starting bases; HQ camera shortcut and overview button; static terrain cache; new road layout and vegetation.
-Tested: JS syntax, Chromium placement of all 16 facility types with test funds (not completion of all construction), HQ camera, isolated supply loop and bridge return, grid routes for three bridges, integrated 60-second simulation. No JS page errors in these tests. Android and full regression testing pending.
+AI FRONTLINE v0.17.1 | FREE LOOK FPV
+Cumulative patch: includes v0.17.0. Upload index.html and README.txt, replacing existing files.
+Commit: feat: add limited free look observer camera v0.17.1
+Select unit, press มุมมองทหาร. Drag to look (horizontal +/-60 degrees, vertical +/-45 degrees, horizontal FOV 90). Return RTS button or Escape. Simulation continues unless paused. Vehicles and drones use approximate viewpoints. No direct character control.
+Original game data shared. Canvas software perspective renderer with flat ground, simple building boxes and pixel billboards. Approximate obstruction; no full 3D interiors, no actual cockpit model, no full depth buffer. Weather visual-only. Android and exhaustive regression pending.
+Test: node --check; Chromium open/close, angle clamps, time advances, truck/drone camera, spectator mode, lost subject fallback; zero page errors in tested cases. Screenshot staged near base.
