@@ -1,16 +1,8 @@
-AI FRONTLINE v0.6.0 | BUILDING & PIXEL CLARITY UPDATE
-
-Upload index.html and README.txt over the existing GitHub Pages files.
-Commit: feat: add building interiors and sharper pixel rendering v0.6.0
-
-New:
-- Four neutral building types (home, warehouse, clinic, hall) plus camps.
-- Select a soldier from the roster, then a building on the map or cycle using the Buildings button. Press Enter building. Select occupants from the roster and press Exit building. Vehicles cannot enter. Capacity includes reservations; opposing teams cannot share an occupied building.
-- Unordered infantry with low energy may enter a nearby available building, rest and leave automatically. Clinic restores HP; other interiors restore energy and reduce fear.
-- Building details: HP, capacity, occupants, pending entries. Selected nearby engineer can repair a damaged building for 15 supply (+25 HP). Initial neutral building wear is a test fixture; destruction is not implemented.
-- Render layer density 0.60 -> 0.82; nearest-neighbor scaling retained. Veteran star font 9/10 -> 6/7 pixels minimum/scaling, same alpha and max three stars.
-- Existing 5 nations, 16 classes, squads, tanks, camp placement and map 1080x780 retained.
-
-Validation: Node syntax check; Chromium using set_content (local file URL blocked by browser policy). Tested initial setup, same nation opposing teams, all 16 class production, tank, uniform gallery, walk into building, rest, exit, capacity reservation, opposing base entry rejection, repairs, AI auto-rest and exit, squad creation, camp placement, three-star threshold, zoom, short simulation tick. No page errors in two test runs. Not a complete regression or performance benchmark.
-
-Limits: abstract interiors, no indoor map, no building capture/destruction, no combat damage to buildings, some class behaviors incomplete, potential path congestion and HUD overlap. Graphics are procedural 2.5D, not equivalent to the target concept art. Android real-device testing deferred until final stages.
+AI FRONTLINE v0.8.0 | VEHICLE & CREW UPDATE
+Replace index.html and README.txt in the existing GitHub Pages repository.
+Commit: feat: add six vehicle classes and individual crews v0.8.0
+Vehicle types: tank, APC, troop truck, supply truck, ambulance, repair truck.
+Tank factory produces tank/APC; construct a transport factory to produce the other four.
+Each vehicle production includes one named crew member, counted separately against the 100-unit limit. Select a vehicle, then select friendly infantry from the roster and press Board. Exit unloads everyone, including the driver; an empty vehicle remains stationary. Crew disembark when a vehicle reaches zero HP. Capacities include the driver.
+Country-specific palette variants and six original pixel silhouettes. Support effects are simplified proximity-based HP/energy changes. Vehicles share existing navigation; no detailed national models, fuel, component damage, actual casualty transport or complete enemy production AI. Mobile and APK testing deferred.
+Tests: Node syntax check; Chromium page load/start, 6 production jobs, board/exit, empty vehicle stop, destroyed vehicle release, ambulance HP effect, 60 simulation steps, gallery for all 5 nations. No observed JS page errors in these cases. Not exhaustive regression testing. Screenshots are staged browser test scenes.
