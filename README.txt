@@ -1,5 +1,11 @@
-AI FRONTLINE v0.19.1.2 | CORE AUDIT B, lifecycle and FPV
-Upload index.html and README.txt over the existing GitHub Pages files. Base: v0.19.1.1 plus local FPV exit fix. No combat rule changes or new art style.
-Changes: count awake time during assigned activities outside buildings; clear stale voluntary rest state when interrupted, riding, inside a building or a casualty; exclude destroyed facilities from voluntary rest; show actual lifecycle flags and counters in AI Laboratory. FPV: release pointer capture on exit, restore map and reset camera, provide header and toolbar exits in addition to scene exit.
-Tests: Node syntax; 7 isolated lifecycle cases (clock, rest, wake, building, vehicle, interruption, destroyed facility); four map/mode pairs 30 simulated seconds each, save/load and another second, invariants passed with mocked storage; laboratory report; Chromium simulated touch at 6 viewport sizes, 3 exits each and drag; desktop Escape, paused exit, subject removal, restart. No page errors in completed cases. Combined test runner timed out after touch results, desktop checks rerun separately successfully. Not exhaustive individual AI or real Android tests. Graphics only diagnostic UI and FPV controls. Next: joint review before further individual AI or squad/commander phase. Existing map, art, wildlife, audio and UI plans retained.
-Commit: fix: audit individual lifecycle and FPV return v0.19.1.2
+AI FRONTLINE v0.19.1.2c | GAME SETUP HOTFIX
+ฐาน v0.19.1.2a (ไม่รวมงานทดลอง v0.19.1.3 หรือ v0.19.1.2b)
+- ตัด Canvas ภาพตัวอย่างสนามรบออกจากหน้า setup พร้อมตัวเรนเดอร์และ observer ที่เกี่ยวข้อง
+- จัดเมนูเป็นสองส่วน: เลือกฝ่ายและตั้งค่าสมรภูมิ หน้าจอเล็กเรียงแนวตั้ง
+- คงระบบเกมและปุ่มเดิม: ประเทศ พันธมิตร แผนที่ โหมด ระดับ AI อากาศ เริ่มเกม โหลดเกม เครื่องแบบ เอกลักษณ์ประเทศ
+- ไม่เปลี่ยนกลไกเกมหรือระบบเซฟ schema 1 (ปรับชื่อเวอร์ชันในเซฟเท่านั้น)
+วิธีติดตั้ง: แตก ZIP อัปโหลด index.html และ README.txt ทับไฟล์เดิมใน GitHub main แล้ว commit
+Commit: fix: remove preview canvas and reorganize game setup v0.19.1.2c
+ผลทดสอบ: node --check ผ่าน; Chromium touch emulation 5 ขนาดจอ ตรวจความสูง/ความกว้างคงที่ในช่วง 350ms; เปลี่ยน 4 แผนที่; เข้า/กลับจากเกม 4 โหมด; เข้าออก FPV; เปิดปิดเมนูเครื่องแบบ เอกลักษณ์ประเทศ โหลดเกม; page errors 0
+ข้อจำกัด: ยังไม่ทดสอบบน iPad/Android จริงหรือ GitHub Pages และยังไม่ทดสอบเซฟ/โหลดข้อมูลจริงซ้ำในแพตช์นี้
+ขั้นต่อไป: รอตรวจรับ hotfix ก่อนกลับสู่ Phase B v0.19.1.3
