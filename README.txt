@@ -1,6 +1,4 @@
-AI FRONTLINE v0.13.0 | ENVIRONMENT DESTRUCTION & GRAPHIC UPDATE
-Install: Extract ZIP; upload index.html and README.txt over previous GitHub Pages files.
-Commit: feat: add simulated environment damage and pixel ruins v0.13.0
-Changes: simulated building damage, ruins, disabled production, path grid refresh, evacuation, tree stumps, vehicle component values, repair recovery, wrecks, pixel dust and surface wear. Existing five-nation demo remains the base.
-Testing: node --check; Chromium using locally loaded HTML content; controlled damage, queue removal, occupant exit, navigation update, tree damage, vehicle repair and wreck, new-game reset, 60 simulated seconds. No page errors observed in these cases.
-Limits: game-only abstract damage values; trees and wrecks are visual props, not physical obstacles; no terrain excavation or full physics, no reconstruction of ruins; canceled destroyed-building queues do not refund; no full regression or Android APK/device testing. Building damage is tied to nearby simulated game events. Repair is inherited from previous versions and vehicle component recovery follows HP gains. Test screenshot is staged, not a normal-play benchmark.
+AI FRONTLINE v0.14.0 | AIRCRAFT, SUPPLY WORKERS & RIVER
+Upload index.html and README.txt to existing GitHub Pages repository.
+New: river with two bridges, ground navigation, four regenerating supply sites, SUP gathers and deposits credits, local ammo/fuel distribution and XP; three noncombat air units using helipad production and existing crew controls. Air units fly on move command and land at destination. No autonomous air combat, drone reconnaissance fog system, automatic SUP driver assignment, water simulation or native Android build. All values are fictional game balance.
+Commit: feat: add river bridges supply workers and aircraft v0.14.0
