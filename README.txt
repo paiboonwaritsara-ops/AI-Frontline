@@ -1,8 +1,6 @@
-AI FRONTLINE v0.9.0 | MEDICAL & CASUALTY UPDATE
-Replace index.html and README.txt in existing GitHub repository.
-Commit: feat: add casualty evacuation and hospital recovery v0.9.0
-
-Changes: fictional downed state, 45 game-second rescue window, automated medic assistance (3 game seconds), EVAC stretcher transport and ambulance transport (one dedicated patient slot), hospital bed reservation and recovery (10 game seconds), medical XP and event log. Stable patients wait for transport. Build a field hospital and recruit EVAC or ambulance; helpers operate when not assigned another order. All timings and HP are fictional game balance, not medical guidance.
-
-Validation: node syntax check; Chromium via set_content; scripted isolated scenarios for medic/stretcher/hospital and ambulance, timeout, interrupted helper, capacity, nation selection with duplicate country, soldier queue; short integrated run, zero page errors observed. Screenshots are staged test scenes. No exhaustive regression or physical Android test.
-Limitations: simplified animation, no detailed injury types, no patient death after stabilization, ambulance dedicated patient slot separate from crew capacity, no real medical procedures; existing pixel art remains. Prior features retained in source, not all independently retested.
+AI FRONTLINE v0.10.0 | TRENCH & FORTIFICATION UPDATE
+Install: extract ZIP, upload index.html and README.txt to existing AI-Frontline repository root. Commit directly to main; GitHub Pages publishes the same URL.
+Commit: feat: add fortification structures and sharper pixel rendering v0.10.0
+New: four original pixel structures, 16 building catalog entries, shared construction queue/worker system, structure occupancy, game-only cover status, deterministic terrain flecks, render density .94 (was .82).
+Testing: Node syntax check; Chromium local HTML injection, start game, 16 catalog entries, simulated construction with engineer positioned at entry, trench entry/exit, game cover flag, wall occupancy denied, infantry production. No JS page errors in these tests.
+Limitations: shared rectangular obstacle footprints, generic indoor behavior, no terrain excavation or building destruction; no full regression of medical or vehicle workflows, no physical Android testing or performance measurement. Prices/timing are provisional game values.
