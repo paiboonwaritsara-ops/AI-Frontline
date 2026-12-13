@@ -1,11 +1,21 @@
-AI FRONTLINE v0.19.1.8 | AUTONOMOUS SQUAD FORMATION (PHASE C)
-Base: accepted v0.19.1.7.
-- Shared automatic membership scheduler every 5 game seconds for each group, including the player by default. Player toggle does not alter AI groups or dissolve existing squads.
-- Automatic groups contain 2–6 available same-owner units at creation. Local proximity limit: 160 game-world units from the grouping reference. A single eligible unit waits. Existing initial/automatic groups can accept available members up to 6; manual and legacy groups are never automatically refilled. Existing manual creation rules remain unchanged.
-- Automatic enrollment excludes unavailable units, units with explicit orders or current resting/recovery status, and service/vehicle roles reserved for existing individual jobs. Existing service members of starting squads stay in place. This is a game membership system, not a new mission or coordination engine.
-- Manual disband opts affected units out of further automatic grouping until explicitly returned to AI via the existing AI automatic command, or manually grouped. Officer succession is inherited from v0.19.1.7.
-- New source labels and toggle in HUD, integrity report, and laboratory; saved via existing graph schema. Older valid saves retain legacy membership without automated refill. Invalid new metadata rejected.
-Verification: Node syntax check; Chromium 15 targeted cases, 3 malformed metadata cases, v0.19.1.7 save load and new save roundtrip (mock storage), four paired mode/map simulations of 20 game seconds, four groups with new automatic squad, RTS/FPV switching. No page errors in completed run. Screenshot is a staged test scene, not an actual device run. No full long-duration, full mode/map cross-product, mobile hardware or mission execution test. Existing follow behavior unchanged. No mission proposal/approval or special units in this release.
-Install: extract ZIP; upload index.html and README.txt to repository root, replace old files; commit; verify Pages deployment and version v0.19.1.8.
-Commit: feat: add autonomous squad membership v0.19.1.8
-Next after joint acceptance: v0.19.1.9 mission proposals; approvals, reports, integration, special units SP-01..07 and remaining phases retained.
+AI FRONTLINE v0.19.1.9 | MISSION PROPOSALS | Phase C
+ฐาน: v0.19.1.8 ที่ผู้เล่นตรวจรับแล้ว
+
+อัปโหลด index.html และ README.txt ทับไฟล์เดิมใน GitHub (main)
+Commit: feat: add contextual squad mission proposals v0.19.1.9
+เปิด https://paiboonwaritsara-ops.github.io/AI-Frontline/?v=01919
+ตรวจเลขเวอร์ชันก่อนทดสอบ
+
+ระบบคำขอภารกิจในเกมสมมติ (อ่านอย่างเดียว)
+- ใน Skirmish/Sandbox หมู่เริ่มต้นและหมู่อัตโนมัติของผู้เล่นที่พร้อม มีสมาชิกอย่างน้อย 2 นาย สามารถสุ่มเสนอภารกิจได้ เริ่มตรวจที่ 10 วินาทีเกม จากนั้นทุก 5 วินาที
+- ประเภท: สำรวจฉากเกม, ขนส่งเสบียง, ซ่อมแซมอาคาร, พักผ่อนร่วมกัน, ช่วยเหลือผู้บาดเจ็บ โดยอิงสถานะและสายอาชีพในเกม
+- คำขอพร้อมกันสูงสุด 3 รายการ; หมดอายุ 45 วินาทีเกม; พัก 25 วินาทีก่อนเสนอใหม่; หลีกเลี่ยงการซ้ำหากมีตัวเลือกอื่น
+- ยกเลิกคำขอเมื่อสมาชิก/หัวหน้าเปลี่ยน ไม่พร้อม หรือได้รับคำสั่งใหม่; ตรวจทุก 5 วินาทีเกม
+- กดคำขอภารกิจบนแถบด้านบนเพื่ออ่านรายละเอียด เกมไม่หยุดอัตโนมัติ
+- ไม่เปลี่ยนคำสั่งเคลื่อนที่ ไม่เริ่มภารกิจจากคำขอ ปุ่มอนุมัติ/ปฏิเสธและผลการทำภารกิจจะอยู่แพตช์ถัดไป
+- ไม่เสนอใน Lab หรือ AI vs AI; ไม่เสนอจากหมู่ที่ผู้เล่นจัดเองหรือหมู่ที่ปิดรวมอัตโนมัติ
+- บันทึกข้อมูลคำขอและตรวจข้อมูลเมื่อโหลดเซฟ
+
+ผลทดสอบ Chromium: กรณีระบบเสนอ 17/17, เซฟผิดรูปแบบ 3/3, เซฟจาก v0.19.1.8 และเซฟใหม่ผ่าน, 4 โหมด/4 แผนที่จับคู่จำลอง 20 วินาทีต่อฉาก, เปิดรายการคำขอและสลับ RTS/FPV ผ่าน, ไม่พบ JS page error ในชุดนี้; node --check ผ่าน
+ข้อจำกัด: พื้นที่เก็บเซฟจำลอง, ไม่ได้ทดสอบ iPad/Android จริงหรือระยะยาว; ยังไม่ใช่ระบบดำเนินภารกิจ ไม่ได้ทดสอบทุกการจับคู่แผนที่/โหมด
+งานภาพ: เพิ่มไฮไลต์ปุ่มคำขอและรายการอ่านรายละเอียด ไม่เปลี่ยนงานภาพฉบับเต็ม
