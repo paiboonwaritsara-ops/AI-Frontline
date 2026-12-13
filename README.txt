@@ -1,8 +1,8 @@
-AI FRONTLINE v0.8.0 | VEHICLE & CREW UPDATE
-Replace index.html and README.txt in the existing GitHub Pages repository.
-Commit: feat: add six vehicle classes and individual crews v0.8.0
-Vehicle types: tank, APC, troop truck, supply truck, ambulance, repair truck.
-Tank factory produces tank/APC; construct a transport factory to produce the other four.
-Each vehicle production includes one named crew member, counted separately against the 100-unit limit. Select a vehicle, then select friendly infantry from the roster and press Board. Exit unloads everyone, including the driver; an empty vehicle remains stationary. Crew disembark when a vehicle reaches zero HP. Capacities include the driver.
-Country-specific palette variants and six original pixel silhouettes. Support effects are simplified proximity-based HP/energy changes. Vehicles share existing navigation; no detailed national models, fuel, component damage, actual casualty transport or complete enemy production AI. Mobile and APK testing deferred.
-Tests: Node syntax check; Chromium page load/start, 6 production jobs, board/exit, empty vehicle stop, destroyed vehicle release, ambulance HP effect, 60 simulation steps, gallery for all 5 nations. No observed JS page errors in these cases. Not exhaustive regression testing. Screenshots are staged browser test scenes.
+AI FRONTLINE v0.9.0 | MEDICAL & CASUALTY UPDATE
+Replace index.html and README.txt in existing GitHub repository.
+Commit: feat: add casualty evacuation and hospital recovery v0.9.0
+
+Changes: fictional downed state, 45 game-second rescue window, automated medic assistance (3 game seconds), EVAC stretcher transport and ambulance transport (one dedicated patient slot), hospital bed reservation and recovery (10 game seconds), medical XP and event log. Stable patients wait for transport. Build a field hospital and recruit EVAC or ambulance; helpers operate when not assigned another order. All timings and HP are fictional game balance, not medical guidance.
+
+Validation: node syntax check; Chromium via set_content; scripted isolated scenarios for medic/stretcher/hospital and ambulance, timeout, interrupted helper, capacity, nation selection with duplicate country, soldier queue; short integrated run, zero page errors observed. Screenshots are staged test scenes. No exhaustive regression or physical Android test.
+Limitations: simplified animation, no detailed injury types, no patient death after stabilization, ambulance dedicated patient slot separate from crew capacity, no real medical procedures; existing pixel art remains. Prior features retained in source, not all independently retested.
