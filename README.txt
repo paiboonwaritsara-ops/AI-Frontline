@@ -1,11 +1,11 @@
-AI FRONTLINE v0.19.1.19 | INVENTORY & DEPOT ACCOUNTING AUDIT
-Base: v0.19.1.18, progression authorized by user.
+AI FRONTLINE v0.19.1.20 | BUILDING REPAIR AUDIT
+Base: v0.19.1.19, accepted by user.
 
-Upload index.html and README.txt to the existing GitHub Pages repository, replacing the files. Do not upload the ZIP itself. Check deployment and version v0.19.1.19 before acceptance.
-Commit: fix: preserve inventory balances and validate depot accounting v0.19.1.19
+Upload index.html and README.txt to the existing GitHub Pages repository, replacing the files. Do not upload the ZIP itself. Check deployment and version v0.19.1.20 before acceptance.
+Commit: fix: validate building repair and report actual HP v0.19.1.20
 
-Changes: fictional inventory balances no longer disappear when storage capacity decreases. Automatic refill stops for a full or over-capacity balance and resumes below capacity. Existing stock can still be consumed. Inventory transfer rejects invalid or aliased balances. Save validation rejects shared inventory objects. The logistics and integrity screens display current capacity and overflow. No changes to unit movement, prices, combat or production UI.
+Changes: manual and approved fictional building repair use the same transaction. Invalid, incomplete, ruined or non-player owned buildings cannot be repaired (neutral buildings retain the old eligibility). Engineer must be available; repair blocked for incapacitated, occupied, resting, or busy engineers. Actual HP gain is reported, capped at 25 and at maximum HP. Cost remains 15 supplies per successful action even for a partial repair. Failed actions do not debit supplies. Building UI shows reason and repair audit lists damaged player buildings. Existing vehicle repair, production, combat and movement unchanged.
 
-Verified with Chromium controlled tests: 7 capacity checks, 7 transfer arithmetic checks, 5 malformed save cases, legacy and overflow save/load, 8 previous construction-supply receipt checks (both player and AI), 7 previous malformed economy save cases, 6 free depot truck checks, 4 mode/map pairs with 20 simulated seconds per run, no page errors. JavaScript syntax checked. Storage mocked for saves. Screenshots are controlled test scenes, not live gameplay on user's device.
+Verification: Node JavaScript syntax check; Chromium controlled tests 23/23 repair conditions and accounting; real UI click sequence 25 HP then 5 HP then blocked at full; approved repair mission records actual gain; legacy v0.19.1.19 save load and new damaged-building save round trip; 4 mode/map pairs simulated for 20 game seconds each; no browser page errors in successful suite. Save storage mocked. Screenshot scenes arranged for testing. First test run used an invalid test fixture building kind; corrected to barracks and reran successfully.
 
-Limitations: no physical Android/iPad or long-duration testing; no live GitHub deployment test. Overflow preservation is a newly chosen game rule; no new vehicle or squad AI. UI roadmap approved: keep construction menu compact; production menus appear only when tapping the corresponding building, to be implemented in the UI phase. Next planned: v0.19.1.20 repair system audit after acceptance.
+Limitations: no real Android/iPad, long duration play or live GitHub deployment test. Only building repair audited in depth; vehicle repair remains for a later phase. Compact construction and contextual building production UI remains approved roadmap, including disabled production reason labels. Next: v0.19.1.21 AI economy audit after acceptance.
