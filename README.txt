@@ -1,4 +1,4 @@
-AI FRONTLINE v0.19.1.47
-Upload index.html and README.txt over existing files.
-RTS zoom range 0.7 to 10 (previously 4.8 max); button and pinch share bounds.
-Regression checks: 30 map/size combinations, 14 gesture checks, legacy/new save with simulated storage, mouse and viewport changes, 9 autoplay checks and replay end/stop/pause. Chromium only. No long-run or physical device verification.
+AI FRONTLINE v0.19.1.48
+Phase H: session health telemetry. Upload both files over previous version.
+Samples existing integrity checks every 10 game seconds, bounded to 120 samples; resets on start/load. Read-only report, no balancing changes.
+Chromium scripted 60 game seconds with Auto Play, 6 samples, no integrity failures, save/load with simulated storage, no page errors. Physical devices and long sessions not verified.
