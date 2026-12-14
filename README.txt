@@ -1,9 +1,10 @@
-AI FRONTLINE v0.19.1.44 | FPV CAMERA CONTROL | Phase G
-ฐาน v0.19.1.43: index.html ตรงกับไฟล์ใน ZIP รุ่นก่อน
-เพิ่มปุ่มหันมอง 4 ทิศทาง (10 องศาต่อครั้ง) ใน FPV, คงการลากและขอบมุมเดิม yaw ±60 / pitch ±45 / FOV 90. ป้องกันการลากจากปุ่มเมาส์ขวาและล้างการลากเมื่อยกเลิก pointer, blur, ซ่อนหน้า, จัดสายตาตรง หรือเปิด FPV ใหม่. ไม่ดักลูกศรจากฟอร์มและปุ่มที่มีโฟกัส. จัดกรอบควบคุมแบบยืดหยุ่น ขนาดปุ่มขั้นต่ำ 44 CSS px; บนจอแนวนอนสูงไม่เกิน 500px ซ่อนแผงคำสั่งด้านล่างเฉพาะ FPV และคืนเมื่อกลับ RTS. คำนวณพื้นที่แสดงบทพูดจากกรอบจริง ป้องกันทับปุ่ม; ถ้าพื้นที่ไม่พอจะไม่วาดข้อความ. ไม่เปลี่ยนการเคลื่อนที่หรือการตัดสินใจของ AI. แก้ metadata เวอร์ชันในเซฟใหม่จาก 0.19.1.40 เป็น 0.19.1.44 โดยไม่เปลี่ยน schema.
-ผลตรวจ: Chromium ชุดหลัก 22/22 (รวมตรวจ pageerror), ปุ่มจริง, การลากด้วยเมาส์, pointercancel/blur จำลอง, คีย์บอร์ด, layout 1180x820, 390x844 และ 844x390, ออกจาก FPV ด้วยสองปุ่มและ Escape. ชุดเพิ่มเติมเปิด FPV ใน 4 โหมด, แตะปุ่มหันและจัดสายตาตรงผ่าน touchscreen จำลอง, pack/validate/restore เซฟจากรุ่น 43 และรุ่นใหม่ผ่าน. ไม่พบ pageerror ในการรันสุดท้าย. รอบแรกจอแนวนอนกรอบซ้อนกัน แก้และตรวจซ้ำแล้ว; ชุดทดสอบเซฟรอบแรกใช้ set_content บนหน้าเดิม ทำให้ตัวแปรเดิมค้าง จึงเปลี่ยนเป็นเปิดหน้าใหม่และผ่าน.
-ข้อจำกัด: Chromium เท่านั้น ไม่ใช่ iPad/Android จริง; ไม่มีการวัด FPS หรือเล่นระยะยาว; เซฟทดสอบผ่าน packGraph/validateSave19/restoreState โดยตรง ไม่ได้ทดสอบ localStorage จริง; ภาพจากฉากจัดเตรียมตำแหน่งตัวละครเพื่อสาธิต UI. ยังไม่ยืนยันว่าอาการภาพกะพริบเดิมหายจากเครื่องผู้ใช้. ยังไม่ใช่การควบคุมเดินแบบ FPS และยังไม่มีฉากภายในอาคาร. ไม่ได้ทดสอบการแสดงบทพูดทุกบริบท.
-อัปโหลด index.html และ README.txt ทับไฟล์เดิมใน main; ตรวจ GitHub Deploy และเลขเวอร์ชันก่อนตรวจรับ.
-Commit: feat: improve FPV look controls and responsive layout v0.19.1.44
-ถัดไป: v0.19.1.45 FPV ภายในอาคาร
-งานคงค้าง: ดับเบิลแตะเลือกอาชีพเดียวกันในจอ, เมนูผลิตเฉพาะอาคารและย่อ UI, เพิ่มพื้นที่สนาม, รายละเอียดภูมิประเทศและสัตว์, บทสนทนา 300–500, เสียง 5 ภาษา, งานศิลป์และทดสอบ Android จริง
+AI FRONTLINE v0.19.1.45 | BUILDING INTERIOR FPV FOUNDATION
+Base: v0.19.1.44
+
+Install: upload index.html and README.txt to the existing GitHub Pages repository.
+
+FPV is an observation mode. The player may look around and return to RTS, but does not directly walk or control the character. Existing AI, initial hold and RTS commands are preserved. Indoor views are selected using actual occupancy or hospital recovery state. 16 room profiles use decorative geometry, not a navigable floorplan. Occupancy count is live; furniture is illustrative, not a bed assignment. Indoor character models, indoor dialogue, vehicle interiors, trenches and sandbag positions are not rendered as rooms. Fuel, power and wall have no room occupancy. No gameplay rules or economy changed.
+
+Tested using Chromium with controlled fixtures and manually stepped existing game functions: 16 room profiles, render-only state equality, barracks entry, look controls, return to outdoor FPV and RTS, old save graph and indoor save graph. Not tested on physical iPad/Android, extended gameplay or GitHub deployment. Existing map flicker fix still requires confirmation on device.
+
+Roadmap preserved: contextual building production UI, double tap same visible role, rally point (already implemented), larger battlefield viewport, map art, wildlife, 300-500 Thai dialogue lines, male voices in five languages, detailed interiors, save/replay audit, balance and performance.
