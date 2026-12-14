@@ -1,10 +1,11 @@
-AI FRONTLINE v0.19.1.18 | VEHICLE PRODUCTION QUEUE AUDIT
-Base: v0.19.1.17 (user accepted)
+AI FRONTLINE v0.19.1.19 | INVENTORY & DEPOT ACCOUNTING AUDIT
+Base: v0.19.1.18, progression authorized by user.
 
-Upload index.html and README.txt to the existing GitHub Pages repository, replacing the files. Do not upload the ZIP itself. Check deployment and version v0.19.1.18 before acceptance. Commit: fix: make vehicle and crew delivery atomic v0.19.1.18
+Upload index.html and README.txt to the existing GitHub Pages repository, replacing the files. Do not upload the ZIP itself. Check deployment and version v0.19.1.19 before acceptance.
+Commit: fix: preserve inventory balances and validate depot accounting v0.19.1.19
 
-Changes: vehicle delivery validates live ready factory, type and capacity; creates vehicle and crew as one operation; rolls back newly added units and ID counter on failure; retains queued job and retries without charging again. New vehicle jobs record crew role; older queue saves remain supported. UI shows reserved slots for vehicles and crew, delivery wait status, and vehicle queue audit. Existing free depot truck retains reserved-capacity protection.
+Changes: fictional inventory balances no longer disappear when storage capacity decreases. Automatic refill stops for a full or over-capacity balance and resumes below capacity. Existing stock can still be consumed. Inventory transfer rejects invalid or aliased balances. Save validation rejects shared inventory objects. The logistics and integrity screens display current capacity and overflow. No changes to unit movement, prices, combat or production UI.
 
-Verified in Chromium: nine vehicle types; 12 edge assertions (including forced boarding failure, rollback, retry, duplicate prevention and legacy saves), five capacity assertions, six free depot truck assertions; infantry regression 15 assertions, 10 invalid queue cases, six reservation checks; four mode/map pairs with 20 seconds simulated game time. No page errors in these runs. Storage mocked for save/load. JavaScript syntax checked.
+Verified with Chromium controlled tests: 7 capacity checks, 7 transfer arithmetic checks, 5 malformed save cases, legacy and overflow save/load, 8 previous construction-supply receipt checks (both player and AI), 7 previous malformed economy save cases, 6 free depot truck checks, 4 mode/map pairs with 20 simulated seconds per run, no page errors. JavaScript syntax checked. Storage mocked for saves. Screenshots are controlled test scenes, not live gameplay on user's device.
 
-Limitations: no physical Android/iPad or live GitHub deployment test, no full long-duration regression; tests create controlled scenes and deliberately mock a failed boarding operation. No new vehicle behaviors, graphics overhaul or changes to prices/production time. Next: v0.19.1.19 supply depot and logistics audit after acceptance.
+Limitations: no physical Android/iPad or long-duration testing; no live GitHub deployment test. Overflow preservation is a newly chosen game rule; no new vehicle or squad AI. UI roadmap approved: keep construction menu compact; production menus appear only when tapping the corresponding building, to be implemented in the UI phase. Next planned: v0.19.1.20 repair system audit after acceptance.
