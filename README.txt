@@ -1,19 +1,10 @@
-AI FRONTLINE v0.19.1.17 | INFANTRY PRODUCTION QUEUE AUDIT | Phase D
-ฐาน: v0.19.1.16 ที่ผู้ใช้ตรวจรับแล้ว
-ติดตั้ง: แตก ZIP แล้วอัปโหลด index.html และ README.txt ทับไฟล์เดิมบน main
-Commit: fix: validate production queues and preserve reserved capacity v0.19.1.17
-ทดสอบ: https://paiboonwaritsara-ops.github.io/AI-Frontline/?v=019117
+AI FRONTLINE v0.19.1.18 | VEHICLE PRODUCTION QUEUE AUDIT
+Base: v0.19.1.17 (user accepted)
 
-ปรับปรุง:
-- ตรวจข้อมูลคิวผลิต: ประเภท สายอาชีพ ราคา ระยะเวลา ความคืบหน้า อาคารที่ผลิต จำนวนคิว และรายการอ้างอิงซ้ำ
-- ยืนยันว่าคิวผลิตทหารทำงานตามลำดับ หักเสบียง 40 ต่อคน ผลิต 5 วินาทีเกม จำกัด 5 คิวต่ออาคารตามกติกาเดิม
-- ยกเลิกคิวท้ายและคืนเสบียงเต็มราคา หากคลังปกติไม่มีพื้นที่คืนเพียงพอจะยังไม่ยกเลิก; Sandbox ยกเลิกได้ตามระบบเสบียงไม่จำกัด
-- รถเสบียงฟรีจากคลังรอช่องว่างหลังหักคิวผลิตที่จองไว้ทุกฝ่าย เพื่อไม่แย่งช่องกำลังพล
-- หน้าตรวจระบบแสดงรายการคิวและช่องจอง; ปุ่มยกเลิกสูงอย่างน้อย 44px และปรับสีแถบสถานะอาคาร
-- ไม่เปลี่ยนกติกาการสูญเสียคิวเมื่ออาคารถูกทำลาย และยังไม่ตรวจกลไกผลิตยานพาหนะเชิงลึก
+Upload index.html and README.txt to the existing GitHub Pages repository, replacing the files. Do not upload the ZIP itself. Check deployment and version v0.19.1.18 before acceptance. Commit: fix: make vehicle and crew delivery atomic v0.19.1.18
 
-ผลทดสอบจริง: Node syntax check; Chromium คิวผลิต 15/15, ปฏิเสธเซฟคิวผิด 10/10, การจองช่องและรถเสบียง 6/6, สร้างคลังและรถฟรี 6/6, โหมดและแผนที่ 4/4 (จับคู่โหมดกับแผนที่ จำลอง 20 วินาทีเกม), ภารกิจสำรวจและกลับฐาน 4/4 สมาชิก 24/24, โหลดเซฟรุ่นก่อนที่มีคิว, บันทึกและโหลดคิวค้าง, ไม่พบ JavaScript Error ในชุดทดสอบ
-ข้อจำกัด: ใช้ฉากที่จัดเตรียมและ localStorage จำลอง ยังไม่ได้ทดสอบบน iPad/Android จริงหรือเล่นระยะยาว; เซฟเก่าที่มีคิวผิดเงื่อนไขใหม่อาจถูกปฏิเสธ; ยังไม่ได้ตรวจทุกกรณีของ Sandbox หรือคิวรถและพลประจำรถ
+Changes: vehicle delivery validates live ready factory, type and capacity; creates vehicle and crew as one operation; rolls back newly added units and ID counter on failure; retains queued job and retries without charging again. New vehicle jobs record crew role; older queue saves remain supported. UI shows reserved slots for vehicles and crew, delivery wait status, and vehicle queue audit. Existing free depot truck retains reserved-capacity protection.
 
-แผน Phase D: .18 คิวผลิตยานพาหนะ; .19 คลังและเสบียง; .20 ซ่อมแซม; .21 เศรษฐกิจ AI; .22 ตรวจรวมและสมดุล
-แผนอนาคตคงเดิม: หน่วยพิเศษเฉพาะทาง, แผนที่ 10 แบบและขนาด/สุ่มทีม, สัตว์บกและน้ำ, บทสนทนาไทยใน FPV, เสียงผู้ชาย, UI ปุ่มภาพและสนามรบใหญ่, พื้นหลังแผนที่, งานศิลป์หลังระบบหลัก
+Verified in Chromium: nine vehicle types; 12 edge assertions (including forced boarding failure, rollback, retry, duplicate prevention and legacy saves), five capacity assertions, six free depot truck assertions; infantry regression 15 assertions, 10 invalid queue cases, six reservation checks; four mode/map pairs with 20 seconds simulated game time. No page errors in these runs. Storage mocked for save/load. JavaScript syntax checked.
+
+Limitations: no physical Android/iPad or live GitHub deployment test, no full long-duration regression; tests create controlled scenes and deliberately mock a failed boarding operation. No new vehicle behaviors, graphics overhaul or changes to prices/production time. Next: v0.19.1.19 supply depot and logistics audit after acceptance.
