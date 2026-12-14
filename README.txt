@@ -1,5 +1,10 @@
-AI FRONTLINE v0.19.1.25 | BOARDING & SEAT RESERVATION AUDIT / PHASE E
-Base: v0.19.1.24, accepted by user. Extract ZIP and upload index.html and README.txt over the existing files on GitHub. Verify deployment and version.
-Commit: fix: reconcile seat reservations and boarding controls v0.19.1.25
-Changes: idempotent seat requests, no second reservation on another vehicle until cancelled, reserved seats protected from direct boarding, consistent eligibility checks, cancel selected pending reservations, report unavailable reason and partial unloading. Existing game seating and vehicle production rules retained; explicit cancellation button is temporary pending contextual UI redesign. Medical patients remain separate from regular seats.
-Verification: Node syntax; Chromium with HTML injection and simulated localStorage; v0.19.1.24 save with one rider and one request; 22/22 seat assertions using a prepared transport scene, UI cancel and re-reserve click test, save roundtrip and 2/2 destroyed vehicle cleanup checks. Regression: 9/9 vehicle production types, 12/12 production edge assertions, 5/5 capacity assertions. Four mode/map pairs at 20 simulated game seconds each; no page errors. Screenshots are actual prepared game UI. Not tested: real devices, GitHub deployment, long runs, every seat in every vehicle, all blocked exit positions, or full aircraft movement. Next planned: fuel system.
+AI FRONTLINE v0.19.1.26 | PHASE E — FUEL ACCOUNTING AUDIT
+ฐาน v0.19.1.25 (ผู้ใช้อนุญาตให้เดินหน้าต่อ)
+- แสดงเชื้อเพลิงที่เหลือน้อยกว่า 0.1 อย่างชัดเจน ไม่แสดงเป็น 0 เมื่อยังมีค่า
+- แยกยอดคลัง ถังยานพาหนะ สัมภาระรถ และชุดเสบียง พร้อมจำนวนถังหมด
+- ตรวจข้อมูลเชื้อเพลิงในเซฟ: 0–100 และตัวละครที่ไม่ใช่รถต้องมีค่าถังเป็น 0
+- ไม่เปลี่ยนอัตราการใช้เชื้อเพลิง การเคลื่อนที่ การเติม หรือราคา
+ผลทดสอบ: Node syntax ผ่าน; การโอนทรัพยากรเดิม 8/8; การแสดงผล/บัญชี/สถานะและการตรวจเซฟ 14/14 (รวมข้อมูลผิด 5 กรณี); โหลดเซฟรุ่นก่อน; รายงานอ่านอย่างเดียว; UI จริงใน Chromium; จำลอง 4 โหมดจับคู่ 4 แผนที่ โหมดละ 20 วินาทีเกม; เซฟและโหลดผ่าน; ไม่พบ pageerror ในชุดทดสอบ
+ข้อจำกัด: ใช้ฉากจัดเตรียมและ localStorage จำลอง ไม่ใช่การทดสอบวงจรเติมเชื้อเพลิงหรือการหยุดรถจริงครบทุกประเภท ไม่ได้ทดสอบอุปกรณ์จริงหรือ GitHub Deploy
+วิธีใช้: แตก ZIP อัปโหลด index.html และ README.txt ทับที่เดิมบน GitHub สาขา main; ตรวจ Deploy และเลขเวอร์ชัน
+Commit: fix: clarify fuel balances and validate saved fuel state v0.19.1.26
