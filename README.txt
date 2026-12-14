@@ -1,11 +1,9 @@
-AI FRONTLINE v0.19.1.20 | BUILDING REPAIR AUDIT
-Base: v0.19.1.19, accepted by user.
+AI FRONTLINE v0.19.1.21 | AI ECONOMY ACCOUNTING AUDIT
+Base: v0.19.1.20. User authorized continuation (all ten acceptance checkboxes selected).
 
-Upload index.html and README.txt to the existing GitHub Pages repository, replacing the files. Do not upload the ZIP itself. Check deployment and version v0.19.1.20 before acceptance.
-Commit: fix: validate building repair and report actual HP v0.19.1.20
+Upload index.html and README.txt to the existing GitHub Pages repository, replacing the files. Do not upload the ZIP itself. Check deployment and version v0.19.1.21 before acceptance.
+Commit: fix: validate AI economy records and clarify queue accounting v0.19.1.21
 
-Changes: manual and approved fictional building repair use the same transaction. Invalid, incomplete, ruined or non-player owned buildings cannot be repaired (neutral buildings retain the old eligibility). Engineer must be available; repair blocked for incapacitated, occupied, resting, or busy engineers. Actual HP gain is reported, capped at 25 and at maximum HP. Cost remains 15 supplies per successful action even for a partial repair. Failed actions do not debit supplies. Building UI shows reason and repair audit lists damaged player buildings. Existing vehicle repair, production, combat and movement unchanged.
+Changes: separate completed, in-progress and ruined buildings in the AI economy report; show paid queue value, number of queued jobs and reserved slots separately from available supplies. Queue value is the sum of prices of current jobs, not lifetime spending. Validate commander credit, next scheduled update, action counter, difficulty, ownership, and event history; reject shared commander/event records between groups. Render history as literal text, not HTML. No changes to AI decisions, economy rates, production costs, movement, or combat. Compact contextual building UI remains on the approved roadmap.
 
-Verification: Node JavaScript syntax check; Chromium controlled tests 23/23 repair conditions and accounting; real UI click sequence 25 HP then 5 HP then blocked at full; approved repair mission records actual gain; legacy v0.19.1.19 save load and new damaged-building save round trip; 4 mode/map pairs simulated for 20 game seconds each; no browser page errors in successful suite. Save storage mocked. Screenshot scenes arranged for testing. First test run used an invalid test fixture building kind; corrected to barracks and reran successfully.
-
-Limitations: no real Android/iPad, long duration play or live GitHub deployment test. Only building repair audited in depth; vehicle repair remains for a later phase. Compact construction and contextual building production UI remains approved roadmap, including disabled production reason labels. Next: v0.19.1.21 AI economy audit after acceptance.
+Verification: Node syntax check; Chromium controlled test of 16 invalid data variants and 1 valid record; 7 ledger/save checks; legacy v0.19.1.20 save load; actual UI report and literal-text display test; 4 mode/map pairs simulated for 20 game seconds each; zero page errors in suite. Mocked localStorage. Screenshots show prepared test state, not live gameplay. Separate alias validation implemented but not independently tested. No device, long duration, live deployment or full regression test performed. Next: v0.19.1.22 integrated economy balance and integrity audit after acceptance.
