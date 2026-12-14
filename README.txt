@@ -1,9 +1,6 @@
-AI FRONTLINE v0.19.1.22 | ECONOMY INTEGRATION AUDIT
-Base: v0.19.1.21. User authorized continuation; explicit acceptance of v0.19.1.21 not separately recorded.
-
-Extract ZIP and upload index.html and README.txt to the existing GitHub Pages repository, replacing the files. Check deployment and version before testing.
-Commit: fix: reconcile economy ledgers and validate shared references v0.19.1.22
-
-Changes: read-only per-faction and combined queue accounting; current queue value, reservation count, and available balance separated. Reject duplicate faction references, invalid player ownership/count, shared building queue arrays (including empty arrays), and combined units plus reservations above 100. Prior AI commander and event array alias checks now tested. No changes to production prices, income, AI behavior or movement/combat rules. Contextual building UI remains on roadmap.
-
-Verification: Node syntax; Chromium using in-memory storage and HTML injected directly (navigation blocked by environment); load a v0.19.1.21 save; 7 targeted invalid-state checks, 4 ledger/transaction/read-only/round-trip checks; four mode/map pairs for 60 simulated game seconds each, checking integrity every 10 seconds and saving/loading at end. No page errors in final suite. Screenshot uses prepared player queue, not live user play. No balance tuning, long-duration test, complete cross-product of modes/maps, full regression, actual mobile or live deployment test. Next: review acceptance and Phase E plan; retain balance testing for Phase H.
+AI FRONTLINE v0.19.1.23 | VEHICLE DATA AUDIT / PHASE E
+Base: v0.19.1.22. Continuation authorized; separate explicit acceptance of v0.19.1.22 not recorded.
+Extract the ZIP and upload index.html and README.txt to the existing GitHub Pages repository. Verify deployment and version before testing.
+Commit: fix: validate vehicle catalog and saved state v0.19.1.23
+Changes: validate catalog definitions and unique codes, reject unknown/missing vehicle type, invalid role, out-of-range fuel, invalid cargo and optional component values, and invalid airborne flags. Catalog cards display existing factory, game production time and total seating including operator. Read-only vehicle count per type in diagnostics. No changes to production prices, vehicle behavior, AI or game mechanics. Contextual building UI remains on roadmap.
+Verification: Node syntax; Chromium with HTML injected and simulated localStorage; 9/9 vehicle records directly spawned for testing (not a production test), 12/12 malformed vehicle records flagged by integrity checks, legacy v0.19.1.22 save and new save roundtrip, 9 catalog cards and metadata labels, 4 mode/map pairs simulated for 20 game seconds each with integrity check and save/load, no page errors in suite. Screenshots are actual browser screenshots of prepared scenes. No long-duration test, full regression, actual mobile or live deployment test. Next: review crew/passenger data integrity.
