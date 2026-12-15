@@ -1,2 +1,6 @@
-AI FRONTLINE v0.19.1.66 - Unit Specialization II
-Replace index.html and README.txt. Squad bonuses SP-01/02/04/05; survey roles expanded. Syntax and 10 isolated assertions passed. Browser/iPad not tested.
+AI FRONTLINE v0.19.1.67 | Unit Specialization III
+Base: v0.19.1.66
+Upload index.html and README.txt to existing root.
+Seven remaining roles: walking energy or indoor recovery bonuses. Existing combat and medical systems unchanged.
+Browser/iPad acceptance pending.
+Commit: v0.19.1.67 - Unit Specialization III and Role Energy Bonuses
