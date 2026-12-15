@@ -1,5 +1,3 @@
-AI FRONTLINE v0.19.1.53
-Base: v0.19.1.52
-Upload index.html and README.txt over existing files.
-RTS conservative viewport culling before sorting; render counters in stability report. Simulation, FPV and replay unchanged.
-Validation: JS syntax and isolated culling checks; browser/iPad acceptance pending.
+AI FRONTLINE v0.19.1.54
+Base: v0.19.1.53 PATCH
+Uniform colors per team: setup and battle, RTS and FPV sprites, local preferences and reset. Visual only. Upload both files to repository root. Browser/device acceptance pending.
