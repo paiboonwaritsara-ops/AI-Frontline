@@ -1,4 +1,6 @@
-DRAGON SOVEREIGN v0.1.2
-Replace index.html and README.txt in repository root.
-28 schematic nearest-seat provinces; adjacency is approximate land contact, not canonical borders or travel routes. No conquest yet.
-Commit: v0.1.2 - Westeros Province System
+AI FRONTLINE v0.19.1.68 | Integration Audit
+Base: v0.19.1.67
+Upload index.html and README.txt to root.
+Guard morale recipients and vehicle occupants from inappropriate bonuses.
+Isolated tests use mocked squad readiness; browser and iPad acceptance pending.
+Commit: v0.19.1.68 - Unit Specialization Integration Audit
