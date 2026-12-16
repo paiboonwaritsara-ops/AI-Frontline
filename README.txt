@@ -1,4 +1,4 @@
-AI FRONTLINE v0.19.1.80 | ART 06.3
-Base: v0.19.1.79
-FPV facade details for existing buildings; geometry and simulation unchanged.
-Upload both files to repository root. Browser and iPad acceptance pending.
+AI FRONTLINE v0.19.1.81 / ART 06.4
+Base: v0.19.1.80. Replace index.html and README.txt.
+Shared building accent; suppress FPV facade for unfinished, ruined, dead or civilian structures.
+Node syntax and 128 isolated facade cases passed. Browser, gameplay, FPS and iPad not tested.
