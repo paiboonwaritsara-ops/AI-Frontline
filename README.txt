@@ -1,3 +1,6 @@
-AI FRONTLINE v0.19.1.87
-Base: v0.19.1.86
-Open stability report and refresh. Mode-specific rolling 120 rendered frames, CPU draw time, RTS submitted units, cache dimensions and effect counts. No GPU/RAM measurement. Browser and iPad testing pending.
+AI FRONTLINE v0.19.1.88
+ART 08.2 Graphics Optimization
+Base: v0.19.1.87
+Avoid redundant opaque ground fill; avoid resizing terrain backing canvas when dimensions unchanged; count visible units during collection; remove temporary HUD filter arrays. No intended visual or simulation changes.
+Tests: JavaScript syntax and ZIP integrity; actual FPS and browser regression pending.
+Upload index.html and README.txt to existing repository root.
