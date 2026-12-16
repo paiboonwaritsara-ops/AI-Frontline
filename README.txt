@@ -1,5 +1,4 @@
-AI FRONTLINE v0.19.1.76
-Base: v0.19.1.75
-ART 05.2: aircraft sprites, army palette, rotor frames, RTS shadow, FPV rotor phase.
-Replace index.html and README.txt.
-Browser/iPad and FPS not tested.
+AI FRONTLINE v0.19.1.77
+Base: v0.19.1.76
+ART 05.3: normalize aircraft direction before source sprite lookup; normalize pose; invalidate vehicle palette cache on settings save.
+JavaScript syntax checked. Browser navigation blocked; runtime and FPS not verified.
